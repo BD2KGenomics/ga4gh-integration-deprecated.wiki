@@ -1,6 +1,6 @@
 ## Make a docker image on Mac OS X
 
-Glossary
+###Glossary
 
 container - A lightweight virtual machine that has all of the dependencies necessary to run the software it has within it.
 
