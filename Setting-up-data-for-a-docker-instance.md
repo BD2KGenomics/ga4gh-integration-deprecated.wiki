@@ -1,9 +1,33 @@
-When first running the docker image one must provide the volume on the host that will provide the data.
+The workflow for deploying a GA4GH reference server via Docker has been updated to reflect the newer SQL repo administration architecture. The following guide assumes that:
+*  Docker is available and running on the target system, and is accessible via the `docker` command.
+   (`sudo docker` may need to be typed instead on systems where that is the access pattern)
+* The data files to be served out are available from some common directory, called here `$REPO_DIR`
+  (so for example if your BAMs are at `/mnt/somedata/bam/*.bam` and your VCFs at `/mnt/somedata/vcf/*.vcf`,
+  then `$REPO_DIR` would be set to `/mnt/somedata`.
+* The Dockerhub image is available at `ga4gh/server:latest`. Note that other development versions of interest
+  may exist, such as `macieksmuga/ga4gh-server-m2:docker2`. If the recommended image is not working correctly,
+  please consult with the integration team for the location of an alternate image. 
 
-    docker run -v /Users/david/ga4gh-data:/data -d -P --name ga4gh ga4gh-refserver
+1. Obtain and run the latest Docker image for the server,
+   mounting your `$REPO_DIR` directory to the directory `/data` within the container, 
+   and mapping the container's exposed port 80 to the host's port 80:
+   ```
+   docker run -d -p 80:80 --name ga4gh -v $REPO_DIR:/data ga4gh/server:latest
+   ```
 
-The SQL registry can be initialized externally:
+2. Run the `ga4gh_repo` application provided as part of the container to manage the data repository.
+   The following is an example that adds a reference set, together with a dataset containing a sequence
+   annotation feature set:
+   ```
+   docker exec ga4gh ga4gh_repo add-referenceset -n <name_of_referenceset> /srv/ga4gh/repo.db /data/<path_to_FASTA_file>
+   docker exec ga4gh ga4gh_repo add-ontology $REPO_DB /data/<path_to_sequence_ontology.txt>
+   docker exec ga4gh ga4gh_repo add-dataset $REPO_DB <name_of_dataset>
+   docker exec ga4gh ga4gh_repo add-featureset -R <name_of_referenceset> $REPO_DB <name_of_dataset> /data/<path_to_featureset_database>
+   ```
+   Where the featureset database was previously created from a corresponding `gff3` file.
 
-    docker exec -t -i ga4gh ga4gh_repo init /data/repo.db
+3. Now spin up Apache on your newly created server:
+   ```
+   docker exec ga4gh apache2ctl start
+   ```
 
-Absolute paths must be provided for the docker container.
