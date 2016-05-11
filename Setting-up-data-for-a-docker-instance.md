@@ -37,3 +37,7 @@ The workflow for deploying a GA4GH reference server via Docker has been updated 
    ```
    docker exec ga4gh apache2ctl restart
    ``` 
+5. Direct access to the container running the GA4GH server can be obtained via:
+   ```
+   docker exec -i -t ga4gh /bin/bash
+   ```
