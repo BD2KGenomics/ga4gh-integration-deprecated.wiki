@@ -47,6 +47,4 @@ image - a base for an instance running in a container, i.e. ubuntu
 
 9. Navigate to the IP:port/ga4gh in a web browser
 
->Optional: Access the container’s bash to debug
-
-    docker exec -t -i ga4gh /bin/bash
+> Optional: Access the container’s bash to debug `docker exec -t -i ga4gh /bin/bash`
