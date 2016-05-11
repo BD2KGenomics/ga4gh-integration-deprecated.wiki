@@ -13,7 +13,7 @@ image - a base for an instance running in a container, i.e. ubuntu
 
 >Optionally: Add this to your bashrc or zshrc or run quick start terminal to use docker in the future.
 
-    eval $(docker-machine env default)
+    ```eval $(docker-machine env default)```
 
 
 3. Navigate to source directory with the Dockerfile 
