@@ -32,4 +32,8 @@ The workflow for deploying a GA4GH reference server via Docker has been updated 
    ```
    docker exec ga4gh apache2ctl start
    ```
-
+4. More data may be added via further `docker exec ga4gh ga4gh_repo` commands, but won't be served out
+   until apache is restarted on the container via
+   ```
+   docker exec ga4gh apache2ctl restart
+   ``` 
