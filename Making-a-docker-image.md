@@ -11,11 +11,9 @@ image - a base for an instance running in a container, i.e. ubuntu
 2. Run "Quick Start Terminal" at the end of the installer. 
 
 
-> Optionally: Add this to your bashrc or zshrc or run quick start terminal to use docker in the future.
+    > Optionally: Add this to your bashrc or zshrc or run quick start terminal to use docker in the future.
 
-    ```
     eval $(docker-machine env default)
-    ```
 3. Navigate to source directory with the Dockerfile 
 
     ```
