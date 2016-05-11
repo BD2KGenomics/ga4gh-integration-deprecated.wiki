@@ -6,17 +6,15 @@ container - A lightweight virtual machine that has all of the dependencies neces
 
 image - a base for an instance running in a container, i.e. ubuntu
 
-1. Install docker toolbox
+1. [Download and install Docker Toolbox](https://www.docker.com/products/docker-toolbox)
 
-https://www.docker.com/products/docker-toolbox
+2. Run "Quick Start Terminal" at the end of the installer.
 
-2. Start "Quick Start Terminal" from installer.
-
-Optionally: add this to your bashrc or zshrc or run quick start terminal
+Optionally: Add this to your bashrc or zshrc or run quick start terminal to use docker in the future.
 
     eval $(docker-machine env default)
 
-3. Navigate to source directory with Dockerfile
+3. Navigate to source directory with the Dockerfile
 
     cd server
 
