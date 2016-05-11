@@ -25,7 +25,7 @@ The workflow for deploying a GA4GH reference server via Docker has been updated 
    docker exec ga4gh ga4gh_repo add-featureset -R <name_of_referenceset> $REPO_DB <name_of_dataset> /data/<path_to_featureset_database>
    ```
    Where the featureset database was previously created from a corresponding `gff3` file, and
-   **<path_to_x> is relative to $REPO_DIR**, so for example `/mnt/somedata/1kgenomes/myVcf.vcf`
+   **`<path_to_x>` is relative to $REPO_DIR**, so for example `/mnt/somedata/1kgenomes/myVcf.vcf`
    becomes `/data/1kgenomes/myVcf.vcf`.
 
 3. Now spin up Apache on your newly created server:
