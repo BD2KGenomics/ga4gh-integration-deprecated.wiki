@@ -10,7 +10,7 @@ image - a base for an instance running in a container, i.e. ubuntu
 
 2. Run "Quick Start Terminal" at the end of the installer.
 
-Optionally: Add this to your bashrc or zshrc or run quick start terminal to use docker in the future.
+>Optionally: Add this to your bashrc or zshrc or run quick start terminal to use docker in the future.
 
     eval $(docker-machine env default)
 
@@ -22,7 +22,7 @@ Optionally: Add this to your bashrc or zshrc or run quick start terminal to use 
 
     docker build -t ga4gh-refserver .
 
-If your system hangs `sending build context` check to see you don't have a lot of data in the local directory. Docker makes the current directory available when building the image. Add any files or directories to the `.dockerignore` that are not crucial to building from source.
+>If your system hangs `sending build context` check to see you don't have a lot of data in the local directory. Docker makes the current directory available when building the image. Add any files or directories to the `.dockerignore` that are not crucial to building from source.
 
 5. List the newly built docker image.
 
@@ -42,6 +42,6 @@ If your system hangs `sending build context` check to see you don't have a lot o
 
 9. Navigate to the IP:port/ga4gh in a web browser
 
-Optional: Access the container’s bash to debug
+>Optional: Access the container’s bash to debug
 
     docker exec -t -i ga4gh /bin/bash
