@@ -1,5 +1,7 @@
 ## Make a docker image on Mac OS X
 
+This cookbook will help you get started building and accessing docker containers on Mac OS X.
+
 ###Glossary
 
 container - A lightweight virtual machine that has all of the dependencies necessary to run the software it has within it.
@@ -17,6 +19,7 @@ image - a base for an instance running in a container, i.e. ubuntu
 3. Navigate to source directory with the Dockerfile 
 
     ```
+    git clone https://github.com/ga4gh/server
     cd server
     ```
 4. Build the docker image, setting the tag and pointing at the local directory.
