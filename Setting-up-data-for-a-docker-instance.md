@@ -7,7 +7,7 @@ The workflow for deploying a GA4GH reference server via Docker has been updated 
 * The Dockerhub image is available at `ga4gh/server:latest`. Note that other development versions of interest
   may exist, such as `macieksmuga/ga4gh-server-m2:docker2`. If the recommended image is not working correctly,
   please consult with the integration team for the location of an alternate image. 
-* `$REPO_DB` is set to `/srv/ga4gh/repo.db`, the location of the repo registry file inside the container.
+* The environment variable `$REPO_DB` is set to `/srv/ga4gh/repo.db`, the location of the repo registry file inside the container.
 
 1. Obtain and run the latest Docker image for the server,
    mounting your `$REPO_DIR` directory to the directory `/data` within the container, 
