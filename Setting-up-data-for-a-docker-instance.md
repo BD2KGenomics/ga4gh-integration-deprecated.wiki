@@ -7,6 +7,7 @@ The workflow for deploying a GA4GH reference server via Docker has been updated 
 * The Dockerhub image is available at `ga4gh/server:latest`. Note that other development versions of interest
   may exist, such as `macieksmuga/ga4gh-server-m2:docker2`. If the recommended image is not working correctly,
   please consult with the integration team for the location of an alternate image. 
+* `$REPO_DB` is set to `/srv/ga4gh/repo.db`, the location of the repo registry file inside the container.
 
 1. Obtain and run the latest Docker image for the server,
    mounting your `$REPO_DIR` directory to the directory `/data` within the container, 
@@ -19,7 +20,7 @@ The workflow for deploying a GA4GH reference server via Docker has been updated 
    The following is an example that adds a reference set, together with a dataset containing a sequence
    annotation feature set:
    ```
-   docker exec ga4gh ga4gh_repo add-referenceset -n <name_of_referenceset> /srv/ga4gh/repo.db /data/<path_to_FASTA_file>
+   docker exec ga4gh ga4gh_repo add-referenceset -n <name_of_referenceset> $REPO_DB /data/<path_to_FASTA_file>
    docker exec ga4gh ga4gh_repo add-ontology $REPO_DB /data/<path_to_sequence_ontology.txt>
    docker exec ga4gh ga4gh_repo add-dataset $REPO_DB <name_of_dataset>
    docker exec ga4gh ga4gh_repo add-featureset -R <name_of_referenceset> $REPO_DB <name_of_dataset> /data/<path_to_featureset_database>
