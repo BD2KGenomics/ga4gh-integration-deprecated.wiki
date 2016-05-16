@@ -42,5 +42,11 @@ The workflow for deploying a GA4GH reference server via Docker has been updated 
 
 **Notes:**
 
-* the directory containing the feature sets database, as well as other datasource databases, needs to have its group ownership set to `www-data` (via something like `sudo chgrp -R www-data <directory_containing_db>`)
- 
+* the directory containing the feature sets database, as well as other datasource databases, 
+  needs to have its group ownership set to `www-data` 
+  (via something like `sudo chgrp -R www-data <directory_containing_db>`)
+* It may help to alias the insanely long docker command to invoke the `ga4gh_repo` configuration tool
+  as follows: 
+  ```
+  alias ga4gh_repo='sudo docker run --rm -v $PWD:/data ga4gh/server:latest ga4gh_repo'
+  ```
