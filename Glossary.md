@@ -1,1 +1,1 @@
--
+The schemas were written with a mixed audience of domain experts and software developers. The goal of this page is to provide a basis to what the GA4GH data model is for folks just joining the integration effort.
