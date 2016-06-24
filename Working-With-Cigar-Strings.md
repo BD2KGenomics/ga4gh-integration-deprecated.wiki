@@ -20,4 +20,5 @@ Lastly, observe that the underlines in purple could be read quality deviations s
 
 Note that alignment match was previously defined and observe, but the image observes them in bright pink. 
 
-6- "CLIP SOFT" is a rather complex interpretation, that I am able to fully define. But according to a definition obtained in [http://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-12-S14-S7], says "soft-clipped sequence is an unmatched fragment in a partially mapped read." Which indicates that the majority of the read is detected and mapped, but certain regions must be discarded due to large inaccuracies.    
+6- "CLIP SOFT" is a rather complex interpretation, that I am unable to fully define. But according to a definition obtained in [http://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-12-S14-S7], says "soft-clipped sequence is an unmatched fragment in a partially mapped read." Which indicates that the majority of the read is detected and mapped, but certain regions must be discarded due to large inaccuracies.
+In the image, we have three different reads, with the clip-soft operation (in red) with different lengths.    
