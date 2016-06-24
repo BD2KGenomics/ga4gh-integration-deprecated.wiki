@@ -14,4 +14,10 @@
 
 Lastly, observe that the underlines in purple could be read quality deviations such as misreads or misalignments, because it seems to be quite a high number for variants. If anyone can expand on those unidentify mismatches, it would be of grate help.  
 
+* Another "Alignment Match" cigar-unit interpretation as well as "CLIP_SOFT"
+
 ![](https://github.com/david4096/bioapi-examples/blob/master/python_notebooks/Cigar-Notes%20:%20ClipSoft.png)
+
+Note that alignment match was previously defined and observe, but the image observes them in bright pink. 
+
+6- "CLIP SOFT" is a rather complex interpretation, that I am able to fully define. But according to a definition obtained in [http://bmcbioinformatics.biomedcentral.com/articles/10.1186/1471-2105-12-S14-S7], says "soft-clipped sequence is an unmatched fragment in a partially mapped read." Which indicates that the majority of the read is detected and mapped, but certain regions must be discarded due to large inaccuracies.    
