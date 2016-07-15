@@ -21,9 +21,9 @@ The workflow for deploying a GA4GH reference server via Docker has been updated 
    annotation feature set:
    ```
    docker run --rm -v $REPO_DIR:/data ga4gh/server:latest ga4gh_repo add-referenceset -n <name_of_referenceset> /data/repo.db /data/<path_to_FASTA_file>
-   docker run --rm -v $REPO_DIR:/data ga4gh/server:latest ga4gh_repo add-ontology /data/repo.db /data/<path_to_sequence_ontology.txt>
+   docker run --rm -v $REPO_DIR:/data ga4gh/server:latest ga4gh_repo add-ontology /data/repo.db /data/<path_to_sequence_ontology.obo> -n <name for ontology>
    docker run --rm -v $REPO_DIR:/data ga4gh/server:latest ga4gh_repo add-dataset /data/repo.db <name_of_dataset>
-   docker run --rm -v $REPO_DIR:/data ga4gh/server:latest ga4gh_repo add-featureset -R <name_of_referenceset> /data/repo.db <name_of_dataset> /data/<path_to_featureset_database>
+   docker run --rm -v $REPO_DIR:/data ga4gh/server:latest ga4gh_repo add-featureset -R <name_of_referenceset> /data/repo.db <name_of_dataset> /data/<path_to_featureset_database> --ontologyName <ontology name>
    ```
    Where the featureset database was previously created from a corresponding `gff3` file. Note that
    **`<path_to_x>` is relative to $REPO_DIR**, so for example the file found on the host system at 
