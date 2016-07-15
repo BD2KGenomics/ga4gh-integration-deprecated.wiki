@@ -28,12 +28,18 @@ The workflow for deploying a GA4GH reference server via Docker has been updated 
    Where the featureset database was previously created from a corresponding `gff3` file. Note that
    **`<path_to_x>` is relative to $REPO_DIR**, so for example the file found on the host system at 
    `/mnt/somedata/1kgenomes/myVcf.vcf` becomes `/data/1kgenomes/myVcf.vcf` in the above commands.
+   
+   There are more commands to run if you want to include variant sets and read group sets. See the documentation [here](http://ga4gh-reference-implementation.readthedocs.io/en/latest/demo.html#host-the-1000-genomes-vcf) for details on running the individual commands to set up the repository.
+
 
 3. Now spin up Apache on your newly created server, 
    mapping the container's exposed port 80 to the host's port 80:
    ```
    docker run -d -p 80:80 --name ga4gh -v $REPO_DIR:/data ga4gh/server:latest
    ```
+
+   All the usual challenges apply for the configuration of the apache server. See [here](http://ga4gh-reference-implementation.readthedocs.io/en/latest/installation.html#deployment-on-apache) for some tips to get you started. Also note that you may need to open more ports if you are running your docker image inside of a Azure or an AWS VM.
+   
 
 4. Direct shell access to the container running the GA4GH server (for debugging) can be obtained via:
    ```
